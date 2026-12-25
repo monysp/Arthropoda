@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>แบบทดสอบ Arthropoda</title>
+<meta name="claude:search" content="แบบทดสอบออนไลน์เรื่องสัตว์ขาปล้อง (Arthropoda) และไดโคโทมัสคีย์ ตอบคำถามแบบเลือกตอบ ดูเฉลยและคะแนน">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@500&family=Sarabun:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#eef2f0;--card:#fff;--ink:#17211f;--teal:#4f766d;--on:#fff;--ok:#cfe9d3;--no:#f6d3cd;--line:#b9c9c4;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111a18;--card:#1b2724;--ink:#e8efed;--teal:#8fbcb1;--on:#10201c;--ok:#24523a;--no:#6a302a;--line:#3b4f49}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111a18;--card:#1b2724;--ink:#e8efed;--teal:#8fbcb1;--on:#10201c;--ok:#24523a;--no:#6a302a;--line:#3b4f49}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Sarabun,sans-serif}
+main{max-width:36rem;margin:auto;padding:20px 16px}
+h1,h2{font-family:Mitr,sans-serif;font-weight:500;margin:0 0 12px}
+h2{font-size:1.2rem}
+button{display:block;width:100%;margin:10px 0;padding:12px 16px;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;text-align:left;cursor:pointer}
+button:focus-visible{outline:3px solid var(--teal)}
+button:disabled{cursor:default}
+button.ok{background:var(--ok);border-color:var(--teal)}
+button.no{background:var(--no)}
+button.go{background:var(--teal);color:var(--on);border:0;text-align:center;font-weight:600}
+progress{width:100%;accent-color:var(--teal)}
+details{margin-top:24px;border-top:2px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>🕷️ Arthropoda</h1>
+<div id="app" aria-live="polite"></div>
+<details><summary>ทบทวนไดโคโทมัสคีย์</summary>
+<p>1ก. ลำตัวยาวเป็นปล้องสม่ำเสมอ ไปข้อ 2<br>1ข. ลำตัวแบ่งเป็นส่วนชัดเจน ไปข้อ 3<br>2ก. ลำตัวค่อนข้างแบน: ตะขาบบ้าน<br>2ข. ลำตัวทรงกระบอกค่อนข้างกลม: กิ้งกือสนิม<br>3ก. ไม่มีหนวด: แมงมุมใยทอง<br>3ข. มีหนวด ไปข้อ 4<br>4ก. มีหนวด 1 คู่: แมลงสาบอเมริกัน<br>4ข. มีหนวด 2 คู่: กุ้งกุลาดำ</p>
+</details>
+</main>
+<script>
+const A=["ตะขาบบ้าน","กิ้งกือสนิม","แมงมุมใยทอง","แมลงสาบอเมริกัน","กุ้งกุลาดำ"];
+// [คำถาม, ตัวเลือก (ตัวแรกคือคำตอบ), คำอธิบาย]
+const pick=(i)=>[A[i],...A.filter((_,j)=>j!==i).sort(()=>Math.random()-.5).slice(0,3)];
+const Q=[
+["สัตว์ชนิดใดมีลำตัวยาวเป็นปล้องและค่อนข้างแบน",0,"คีย์ข้อ 1ก → 2ก"],
+["สัตว์ชนิดใดมีลำตัวทรงกระบอกค่อนข้างกลม",1,"คีย์ข้อ 1ก → 2ข"],
+["สัตว์ชนิดใดลำตัวแบ่งเป็นส่วนชัดเจนและไม่มีหนวด",2,"คีย์ข้อ 1ข → 3ก"],
+["สัตว์ชนิดใดมีหนวด 1 คู่ และลำตัวแบ่งเป็นส่วนชัดเจน",3,"คีย์ข้อ 1ข → 3ข → 4ก"],
+["สัตว์ชนิดใดมีหนวด 2 คู่",4,"คีย์ข้อ 4ข"],
+["Scolopendra subspinipes คือสัตว์ชนิดใด",0,"ชื่อวิทยาศาสตร์ของตะขาบบ้าน"],
+["Trigoniulus corallinus คือสัตว์ชนิดใด",1,"ชื่อวิทยาศาสตร์ของกิ้งกือสนิม"],
+["Nephila pilipes คือสัตว์ชนิดใด",2,"ชื่อวิทยาศาสตร์ของแมงมุมใยทอง"],
+["Periplaneta americana คือสัตว์ชนิดใด",3,"ชื่อวิทยาศาสตร์ของแมลงสาบอเมริกัน"],
+["Penaeus monodon คือสัตว์ชนิดใด",4,"ชื่อวิทยาศาสตร์ของกุ้งกุลาดำ"]];
+const E=[
+"ตะขาบบ้านมีลำตัวค่อนข้างแบน เป็นปล้องต่อกัน และมีขาปล้องละ 1 คู่",
+"กิ้งกือสนิมมีลำตัวทรงกระบอกค่อนข้างกลม เป็นปล้องต่อกัน และปล้องส่วนใหญ่มีขา 2 คู่",
+"แมงมุมใยทองมีลำตัว 2 ส่วน คือส่วนหัวรวมอกกับส่วนท้อง มีขา 4 คู่ และไม่มีหนวด",
+"แมลงสาบอเมริกันเป็นแมลง ลำตัวแบ่งเป็นหัว อก และท้อง มีขา 3 คู่ และหนวด 1 คู่",
+"กุ้งกุลาดำเป็นครัสเตเชียน ลำตัวมีส่วนหัวรวมอกกับส่วนท้อง และมีหนวด 2 คู่"];
+let muted=false,ac;
+function tone(notes,type){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+notes.forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.13;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.26)})}catch(e){}}
+const app=document.getElementById('app');
+document.addEventListener('click',e=>{if(e.target.closest('button,summary'))tone([880],'triangle')});
+const snd=document.createElement('button');snd.textContent='🔊 เสียง: เปิด';snd.onclick=()=>{muted=!muted;snd.textContent=muted?'🔇 เสียง: ปิด':'🔊 เสียง: เปิด'};app.before(snd);
+const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+let set,n,score;
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;app.appendChild(e);return e}
+function start(){set=mix(Q);n=0;score=0;show()}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function shake(p){if(calm)return;const d=p>20?16:8;app.animate([0,-d,d,-d,d,0].map(x=>({transform:'translateX('+x+'px)'})),400)}
+function pop(icon,text,bad,rand){if(calm)return;const e=document.createElement('div');e.textContent=icon+' '+text;
+e.style.cssText='position:fixed;pointer-events:none;z-index:9;transform:translate(-50%,-50%);font:600 2.6rem Mitr,sans-serif;white-space:nowrap;text-shadow:0 2px 6px #0008;color:'+(bad?'#ff4d3d':'#ffb000');
+e.style.left=(rand?10+Math.random()*80:50)+'%';e.style.top=(rand?20+Math.random()*60:40)+'%';document.body.appendChild(e);
+e.animate([{opacity:0,scale:.3},{opacity:1,scale:1.4,offset:.3},{opacity:0,scale:1,translate:'0 -80px'}],900).onfinish=()=>e.remove()}
+function fight(pts,boss,hp,msg){
+app.textContent='';
+el('h2','🦂 ราชาแมงป่อง');el('p','พลังชีวิตบอส '+boss+' / 90');let m=el('progress','');m.max=90;m.value=boss;
+el('p','🧑‍🔬 พลังชีวิตของคุณ '+hp+' / 100');m=el('progress','');m.max=100;m.value=hp;
+el('p',msg);el('h2','คะแนนคงเหลือ: '+pts);
+if(boss<=0||hp<=0||(pts<1||(pts<2&&hp<=0))){
+const win=boss<=0;tone(win?[523,659,784,1047,1319]:[392,311,233,156],'triangle');
+el('h2',win?'🏆 ชนะบอสแล้ว!':'💀 แพ้บอส');if(!win)el('p','ตอบถูกให้มากขึ้นเพื่อสะสมคะแนน แล้วใช้ท่าให้คุ้ม');
+el('button','เล่นใหม่ตั้งแต่ต้น','go').onclick=start;return}
+const act=(label,cost,dmg,heal)=>{const b=el('button',label+' (ใช้ '+cost+' คะแนน)');b.disabled=pts<cost;b.style.opacity=b.disabled?.45:1;b.onclick=()=>{
+const nb=Math.max(0,boss-dmg);let nh=Math.min(100,hp+heal),text=dmg?'คุณโจมตี บอสเสียพลัง '+dmg:'คุณฟื้นพลัง '+(nh-hp);
+if(nb>0){const hit=15+Math.floor(Math.random()*11);nh=Math.max(0,nh-hit);text+=' • บอสสวนกลับ คุณเสียพลัง '+hit}
+tone(dmg?[180,120,90]:[440,554,659],dmg?'sawtooth':'sine');fight(pts-cost,nb,nh,text);
+if(dmg){pop(dmg>20?'💥':'🗡️','-'+dmg,0);shake(dmg)}else pop('💚','+'+(nh-hp),0);
+if(nb>0)setTimeout(()=>{pop('🦂','บอสสวนกลับ!',1);shake(20);tone([150,100],'square')},750);
+else for(let k=0;k<24;k++)setTimeout(()=>pop(['🎉','✨','🏆'][k%3],'',0,true),k*70)}};
+act('🗡️ โจมตีธรรมดา: ดาเมจ 12',1,12,0);act('💥 ท่าไม้ตาย: ดาเมจ 40',3,40,0);act('💚 ฟื้นพลัง 35',2,0,35);
+}
+function show(){
+app.textContent='';
+if(n===set.length){tone([523,659,784,1047],'triangle');el('h2','ได้ '+score+' / '+set.length+' คะแนน');el('p',score===set.length?'ถูกครบทุกข้อ':'ลองทบทวนคีย์ด้านล่าง แล้วทำอีกครั้ง');el('button','⚔️ เอา '+score+' คะแนนไปสู้บอส','go').onclick=()=>fight(score,90,100,'ราชาแมงป่องปรากฏตัวแล้ว!');el('button','ทำแบบทดสอบอีกครั้ง').onclick=start;return}
+const [q,i,why]=set[n],opts=pick(i);
+const p=el('progress','');p.max=set.length;p.value=n;
+el('p','ข้อ '+(n+1)+' จาก '+set.length);el('h2',q);
+const bs=mix(opts).map(o=>{const b=el('button',o);b.onclick=()=>{
+const right=o===A[i];if(right)score++;else b.className='no';tone(right?[660,990]:[220,165],right?'sine':'square');
+bs.forEach(x=>{x.disabled=true;if(x.textContent===A[i])x.className='ok'});
+el('h2',right?'✅ ถูกต้อง':'❌ ยังไม่ถูก คำตอบคือ'+A[i]);el('p',E[i]);el('p',why);
+el('button',n+1===set.length?'ดูคะแนน':'ข้อต่อไป','go').onclick=()=>{n++;show()}};return b});
+}
+start();
+</script>
+</body>
+</html>
